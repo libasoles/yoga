@@ -1,7 +1,17 @@
-.catalog{margin:0 auto;max-width:1020px;padding:0 48px 80px}.catalog .cover{padding:64px 0 30px;margin-bottom:0;border:0}.catalog .cover h1{font-size:64px;margin:18px 0}.catalog .author{margin-bottom:16px}.catalog-count{font-size:13px;color:var(--muted)}#documentList{list-style:none;padding:0;margin:0}.catalog-entry{padding:32px 0;border-bottom:1px solid var(--line)}.catalog-entry h2{font-size:30px;font-weight:400;line-height:1.25;margin:0 0 12px}.catalog-entry h2 a{text-decoration:none;color:var(--ink)}.catalog-entry h2 a:hover{color:var(--accent)}.catalog-author{font:14px system-ui;color:var(--accent)}.catalog-description{font:14px/1.75 system-ui;color:var(--muted);margin:16px 0 24px}.catalog-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap}.catalog-actions>a{font:13px system-ui}.catalog-entry h2,.catalog-description{overflow-wrap:anywhere}@media(max-width:780px){.catalog{padding:0 24px 50px}.catalog .cover{padding-top:40px}.catalog .cover h1{font-size:48px}.catalog-entry h2{font-size:26px}}
+.catalog{margin:0}.catalog-body{margin:0 auto;max-width:1116px;padding:24px 48px 80px}
+/* Portada: la caléndula abierta, con el yogui sentado en el centro. */
+.inicio header{background:var(--portada);color:var(--portada-ink);border-bottom:0}.inicio .brand{color:inherit}
+.inicio header button{color:inherit;border-color:transparent}.inicio header button:hover{background:#fff3}.inicio header :focus-visible{outline-color:var(--portada-ink)}
+.inicio .bar{max-width:1116px;margin:auto;padding:0 48px}
+.catalog .cover{background:var(--portada);color:var(--portada-ink);border:0;margin:0;padding:0 max(48px,calc((100vw - 1020px)/2));display:grid;grid-template-columns:minmax(0,1fr) 440px;grid-template-rows:100%;align-items:center;gap:32px;height:460px;overflow:hidden}
+.catalog .cover h1{font-size:clamp(56px,7vw,88px);line-height:.95;margin:0 0 20px;white-space:normal}.catalog .author{font-size:21px;margin:0 0 10px}.catalog-count{font-size:14px;margin:0}
+.flor{width:620px;height:620px;margin:0 -90px;place-self:start center}
+.c1{fill:var(--petalo)}.c2{fill:var(--brasa)}.c3{fill:#ae3708}.disco{fill:#ffb52e}
+.filtersearch::placeholder{color:var(--muted);opacity:1}
+@media(max-width:1000px){.catalog .cover{display:block;height:auto;padding:28px 48px 0}.flor{display:block;width:440px;height:440px;margin:4px calc(50% - 220px) -76px}}
+@media(prefers-reduced-motion:no-preference){.corola{animation:abrir 1.1s cubic-bezier(.2,.8,.2,1) backwards}.c2{animation-delay:.08s}.c3{animation-delay:.16s}@keyframes abrir{from{transform:rotate(-24deg) scale(.4)}}}#documentList{list-style:none;padding:0;margin:0}.catalog-entry{padding:32px 0;border-bottom:1px solid var(--line)}.catalog-entry h2{font-family:var(--titulos);font-size:32px;font-weight:600;line-height:1.25;margin:0 0 12px}.catalog-entry h2 a{text-decoration:none;color:var(--ink)}.catalog-entry h2 a:hover{color:var(--accent)}.catalog-author{font:14px system-ui;color:var(--accent)}.catalog-description{font:14px/1.75 system-ui;color:var(--muted);margin:16px 0 24px}.catalog-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap}.catalog-actions>a{font:600 13px system-ui}.catalog-entry h2,.catalog-description{overflow-wrap:anywhere}@media(max-width:780px){.catalog-body{padding:8px 24px 50px}.inicio .bar{padding:0 24px}.brand .seal{display:inline-grid}.catalog .cover{padding:28px 24px 0}.catalog .author{font-size:18px}.catalog-entry h2{font-size:26px}}
 .brand{text-decoration:none}
 
-@media(max-width:780px){.brand .seal{display:inline-grid}}
 .catalog-pending ul{font:14px/1.9 system-ui;margin:0;padding-left:20px}.catalog-pending h2{font-size:24px}
 
 .title-tail{white-space:nowrap}.favorite-badge{position:relative;display:inline-block;width:.72em;height:.72em;margin-left:.3em;vertical-align:baseline;transform:translateY(.06em);color:var(--accent);cursor:help}.favorite-badge svg{display:block;width:100%;height:100%;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.favorite-badge::after{content:attr(data-tooltip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);padding:4px 9px;border-radius:5px;background:var(--ink);color:var(--bg);font:12px/1.4 system-ui;white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .12s;z-index:2}.favorite-badge:hover::after,.favorite-badge:focus-visible::after{opacity:1;visibility:visible}
@@ -20,7 +30,7 @@
 .cat-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
 .catalog-entry[hidden]{display:none}
 .catalog-empty{font:14px system-ui;color:var(--muted);padding:40px 0}
-@media(max-width:780px){.filterbar{position:static;padding:0;margin-bottom:20px;flex-direction:column;align-items:stretch;gap:10px}.filterselect,.filtersearch{width:100%}.catalog .cover h1{font-size:34px}}
+@media(max-width:780px){.filterbar{position:static;padding:0;margin-bottom:20px;flex-direction:column;align-items:stretch;gap:10px}.filterselect,.filtersearch{width:100%}.catalog .cover h1{font-size:52px}}
 
 .searchpanel input[type=search]{background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:8px 2px}.searchpanel input[type=search]:focus-visible{outline:0;border-bottom-width:2px}
 
