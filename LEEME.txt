@@ -127,4 +127,21 @@ Regenerar:  python3 scripts/crear-coomaraswamy.py   y luego los audios:
 
 
 CLAVES DEL YOGA · DANILO HERNÁNDEZ
-(la completa el agente del libro)
+
+Fuente: «Claves del Yoga. Teoría y práctica», de Danilo Hernández (Swami Digambarananda Saraswati), La Liebre de Marzo, 1997, 14.ª reimpresión de 2013. Se trabajó sobre un escaneo de 378 páginas que no se versiona ni se enlaza.
+
+Edición: 27 partes en textos/hernandez-claves-del-yoga/ (dedicatoria y preámbulo, prólogo, prefacio, introducción, capítulos I a VII, apéndice, glosario y bibliografía). Los capítulos VI y VII están divididos por temas. Los números de página son los del libro; el párrafo que pasa de una página a otra queda entero en la primera.
+
+Método: OCR nuevo con Tesseract en español (en Docker), con las figuras y los cuadros tapados, cotejado palabra por palabra con la capa de texto que traía el escaneo. Las palabras dudosas se buscaron con el corrector hunspell y se resolvieron mirando la imagen. Las correcciones están escritas en scripts/crear-hernandez.py (PUNTUALES, CORRECCIONES, MANUAL, DE_ACROBAT, DE_TESSERACT).
+
+Figuras: 115 imágenes WebP (2,2 MB) recortadas del escaneo, con texto alternativo. Los dibujos de línea se invierten en modo oscuro. Los cuadros se transcribieron como tablas. Las coordenadas y los textos están en scripts/hernandez_figuras.py.
+
+Limitaciones: se miraron contra el escaneo unas 65 páginas de las 378; el resto sólo pasó por los controles automáticos y puede conservar errores, sobre todo en los términos sánscritos y en la puntuación. Las erratas y las grafías del libro impreso se conservan. No se conservan las cursivas ni las negritas del texto. Las notas van plegadas al final de cada parte. Ni las notas, ni las tablas, ni los pies de figura se leen en voz alta. El índice general impreso y la página de créditos no se transcribieron: el índice está en el panel lateral.
+
+Para regenerar los textos, las figuras y la entrada del catálogo:
+    python3 scripts/crear-hernandez.py
+Para rehacer también el OCR (hace falta Docker y el PDF en «libros originales/hernandez-claves-del-yoga.pdf»):
+    python3 scripts/crear-hernandez.py --ocr
+Para los audios:
+    uv run --no-project --with edge-tts scripts/generar-audios.py hernandez-claves-del-yoga
+Las locuciones a medida (abreviaturas, ritmos 1:4:2, mantras alargados) están en scripts/sustituciones.json y dependen del texto exacto: si se corrige uno de esos párrafos, hay que rehacer su clave.

@@ -1,6 +1,259 @@
 {
   "texts": [
     {
+      "id": "hernandez-claves-del-yoga",
+      "title": "Claves del Yoga. Teoría y práctica",
+      "author": "Danilo Hernández",
+      "file": "textos/hernandez-claves-del-yoga/preliminares.html",
+      "description": "Manual de la escuela de Satyananda. La teoría: qué es el yoga y sus sendas, el tantra, los koshas, los nadis y los chakras. La práctica: asanas paso a paso, salutaciones, bandhas, pranayama y mudras, Yoga Nidra, Antar Mouna, Trataka y Ajapa Japa. La Liebre de Marzo (1997; 14.ª reimpresión, 2013). Edición en 27 partes, con voz, 115 figuras y glosario. Texto de OCR del escaneo, corregido en parte.",
+      "section": "yoga",
+      "chapters": [
+        {
+          "id": "hernandez-claves-del-yoga-preliminares",
+          "title": "Dedicatoria y preámbulo",
+          "file": "textos/hernandez-claves-del-yoga/preliminares.html",
+          "pages": [
+            3,
+            9
+          ]
+        },
+        {
+          "id": "hernandez-claves-del-yoga-prologo",
+          "title": "Prólogo",
+          "file": "textos/hernandez-claves-del-yoga/prologo.html",
+          "pages": [
+            11,
+            11
+          ]
+        },
+        {
+          "id": "hernandez-claves-del-yoga-prefacio",
+          "title": "Prefacio",
+          "file": "textos/hernandez-claves-del-yoga/prefacio.html",
+          "pages": [
+            13,
+            13
+          ]
+        },
+        {
+          "id": "hernandez-claves-del-yoga-introduccion",
+          "title": "Introducción",
+          "file": "textos/hernandez-claves-del-yoga/introduccion.html",
+          "pages": [
+            15,
+            16
+          ]
+        },
+        {
+          "id": "hernandez-claves-del-yoga-capitulo-1",
+          "title": "I. Yoga",
+          "file": "textos/hernandez-claves-del-yoga/capitulo-1.html",
+          "pages": [
+            19,
+            44
+          ]
+        },
+        {
+          "id": "hernandez-claves-del-yoga-capitulo-2",
+          "title": "II. Tantra",
+          "file": "textos/hernandez-claves-del-yoga/capitulo-2.html",
+          "pages": [
+            45,
+            63
+          ]
+        },
+        {
+          "id": "hernandez-claves-del-yoga-capitulo-3",
+          "title": "III. El universo y el hombre",
+          "file": "textos/hernandez-claves-del-yoga/capitulo-3.html",
+          "pages": [
+            65,
+            101
+          ]
+        },
+        {
+          "id": "hernandez-claves-del-yoga-capitulo-4",
+          "title": "IV. Claves del Hatha Yoga",
+          "file": "textos/hernandez-claves-del-yoga/capitulo-4.html",
+          "pages": [
+            103,
+            117
+          ]
+        },
+        {
+          "id": "hernandez-claves-del-yoga-capitulo-5",
+          "title": "V. Claves del Raja Yoga",
+          "file": "textos/hernandez-claves-del-yoga/capitulo-5.html",
+          "pages": [
+            119,
+            143
+          ]
+        },
+        {
+          "id": "hernandez-claves-del-yoga-capitulo-6-respiracion",
+          "title": "VI. La práctica del Hatha Yoga: Neti y la respiración",
+          "file": "textos/hernandez-claves-del-yoga/capitulo-6-respiracion.html",
+          "pages": [
+            147,
+            159
+          ]
+        },
+        {
+          "id": "hernandez-claves-del-yoga-capitulo-6-asanas",
+          "title": "VI. La práctica del Hatha Yoga: las asanas",
+          "file": "textos/hernandez-claves-del-yoga/capitulo-6-asanas.html",
+          "pages": [
+            160,
+            172
+          ]
+        },
+        {
+          "id": "hernandez-claves-del-yoga-capitulo-6-salutaciones",
+          "title": "VI. La práctica del Hatha Yoga: salutaciones al Sol y a la Luna",
+          "file": "textos/hernandez-claves-del-yoga/capitulo-6-salutaciones.html",
+          "pages": [
+            173,
+            187
+          ]
+        },
+        {
+          "id": "hernandez-claves-del-yoga-capitulo-6-invertidas",
+          "title": "VI. La práctica del Hatha Yoga: posturas invertidas",
+          "file": "textos/hernandez-claves-del-yoga/capitulo-6-invertidas.html",
+          "pages": [
+            188,
+            209
+          ]
+        },
+        {
+          "id": "hernandez-claves-del-yoga-capitulo-6-flexion-extension",
+          "title": "VI. La práctica del Hatha Yoga: flexión y extensión",
+          "file": "textos/hernandez-claves-del-yoga/capitulo-6-flexion-extension.html",
+          "pages": [
+            210,
+            227
+          ]
+        },
+        {
+          "id": "hernandez-claves-del-yoga-capitulo-6-torsion-equilibrio",
+          "title": "VI. La práctica del Hatha Yoga: torsión, inclinación y equilibrio",
+          "file": "textos/hernandez-claves-del-yoga/capitulo-6-torsion-equilibrio.html",
+          "pages": [
+            228,
+            237
+          ]
+        },
+        {
+          "id": "hernandez-claves-del-yoga-capitulo-6-meditacion-relajacion",
+          "title": "VI. La práctica del Hatha Yoga: posturas de meditación y relajación",
+          "file": "textos/hernandez-claves-del-yoga/capitulo-6-meditacion-relajacion.html",
+          "pages": [
+            238,
+            251
+          ]
+        },
+        {
+          "id": "hernandez-claves-del-yoga-capitulo-6-bandhas",
+          "title": "VI. La práctica del Hatha Yoga: bandhas",
+          "file": "textos/hernandez-claves-del-yoga/capitulo-6-bandhas.html",
+          "pages": [
+            252,
+            259
+          ]
+        },
+        {
+          "id": "hernandez-claves-del-yoga-capitulo-6-pranayama",
+          "title": "VI. La práctica del Hatha Yoga: pranayama",
+          "file": "textos/hernandez-claves-del-yoga/capitulo-6-pranayama.html",
+          "pages": [
+            260,
+            277
+          ]
+        },
+        {
+          "id": "hernandez-claves-del-yoga-capitulo-6-mudras",
+          "title": "VI. La práctica del Hatha Yoga: mudras",
+          "file": "textos/hernandez-claves-del-yoga/capitulo-6-mudras.html",
+          "pages": [
+            278,
+            281
+          ]
+        },
+        {
+          "id": "hernandez-claves-del-yoga-capitulo-7-yoga-nidra",
+          "title": "VII. La práctica del Raja Yoga: Yoga Nidra",
+          "file": "textos/hernandez-claves-del-yoga/capitulo-7-yoga-nidra.html",
+          "pages": [
+            283,
+            294
+          ]
+        },
+        {
+          "id": "hernandez-claves-del-yoga-capitulo-7-practica-yoga-nidra",
+          "title": "VII. La práctica del Raja Yoga: la práctica de Yoga Nidra",
+          "file": "textos/hernandez-claves-del-yoga/capitulo-7-practica-yoga-nidra.html",
+          "pages": [
+            295,
+            307
+          ]
+        },
+        {
+          "id": "hernandez-claves-del-yoga-capitulo-7-antar-mouna",
+          "title": "VII. La práctica del Raja Yoga: Antar Mouna",
+          "file": "textos/hernandez-claves-del-yoga/capitulo-7-antar-mouna.html",
+          "pages": [
+            308,
+            324
+          ]
+        },
+        {
+          "id": "hernandez-claves-del-yoga-capitulo-7-trataka",
+          "title": "VII. La práctica del Raja Yoga: Trataka",
+          "file": "textos/hernandez-claves-del-yoga/capitulo-7-trataka.html",
+          "pages": [
+            325,
+            334
+          ]
+        },
+        {
+          "id": "hernandez-claves-del-yoga-capitulo-7-nada-ajapa",
+          "title": "VII. La práctica del Raja Yoga: Nada Yoga y Ajapa Japa",
+          "file": "textos/hernandez-claves-del-yoga/capitulo-7-nada-ajapa.html",
+          "pages": [
+            335,
+            347
+          ]
+        },
+        {
+          "id": "hernandez-claves-del-yoga-apendice",
+          "title": "Apéndice: consideraciones finales",
+          "file": "textos/hernandez-claves-del-yoga/apendice.html",
+          "pages": [
+            349,
+            361
+          ]
+        },
+        {
+          "id": "hernandez-claves-del-yoga-glosario",
+          "title": "Glosario",
+          "file": "textos/hernandez-claves-del-yoga/glosario.html",
+          "pages": [
+            363,
+            371
+          ]
+        },
+        {
+          "id": "hernandez-claves-del-yoga-bibliografia",
+          "title": "Bibliografía",
+          "file": "textos/hernandez-claves-del-yoga/bibliografia.html",
+          "pages": [
+            373,
+            376
+          ]
+        }
+      ]
+    },
+    {
       "id": "coomaraswamy-danza-siva",
       "title": "La danza de Śiva",
       "author": "Ananda K. Coomaraswamy",
