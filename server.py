@@ -23,6 +23,7 @@ STATIC = {
     '/biblioteca.js': ('biblioteca.js', 'text/javascript; charset=utf-8'),
     '/biblioteca.css': ('biblioteca.css', 'text/css; charset=utf-8'),
     '/paleta.css': ('paleta.css', 'text/css; charset=utf-8'),
+    '/yantra.webp': ('yantra.webp', 'image/webp'),
     '/logo.svg': ('logo.svg', 'image/svg+xml'),
     '/fuentes/eczar-latin.woff2': ('fuentes/eczar-latin.woff2', 'font/woff2'),
     '/fuentes/eczar-latin-ext.woff2': ('fuentes/eczar-latin-ext.woff2', 'font/woff2'),
