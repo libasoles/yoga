@@ -35,3 +35,14 @@ function set(id){cur=valid(id)?id:'all';try{history.replaceState(null,'',cur==='
 search.oninput=apply;addEventListener('hashchange',()=>{cur=valid(location.hash.slice(1))?location.hash.slice(1):'all';apply()});
 cur=valid(location.hash.slice(1))?location.hash.slice(1):'all';apply()}catch{count.textContent='No se pudo cargar el catálogo.';const retry=node('button','Volver a intentar');retry.onclick=()=>{retry.remove();load()};count.after(retry)}}load();
 })();
+// Instalar como app (PWA), al pie del índice. Chrome y Edge avisan con beforeinstallprompt; Safari no tiene diálogo, así que se explica cómo.
+(()=>{'use strict';
+const box=document.getElementById('instalar'),button=document.getElementById('instalarBoton'),help=document.getElementById('instalarAyuda');if(!box||!button||!help)return;
+if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)return;
+const ua=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),macSafari=!ios&&/Macintosh/.test(ua)&&/Version\/(1[7-9]|[2-9]\d)[\d.]* Safari/.test(ua);
+const steps=ios?'Tocá Compartir y elegí «Agregar a inicio».':macSafari?'En el menú Archivo, elegí «Agregar al Dock».':'';
+let pending=null;if(steps)box.hidden=false;
+addEventListener('beforeinstallprompt',event=>{event.preventDefault();pending=event;box.hidden=false});
+addEventListener('appinstalled',()=>{pending=null;box.hidden=true});
+button.onclick=async()=>{if(!pending){help.textContent=help.textContent?'':steps;return}const event=pending;pending=null;box.hidden=true;await event.prompt()};
+})();

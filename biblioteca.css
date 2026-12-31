@@ -34,3 +34,9 @@
 .searchpanel input[type=search]{background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:8px 2px}.searchpanel input[type=search]:focus-visible{outline:0;border-bottom-width:2px}
 
 #theme svg{width:19px;height:19px;display:block;margin:auto}
+
+/* Instalar como app: al pie del índice, sólo si el navegador lo permite (ver biblioteca.js). */
+.instalar{padding-top:36px;text-align:center}.instalar[hidden]{display:none}
+.instalar button{display:inline-flex;align-items:center;gap:8px;border-color:transparent;border-radius:999px;padding:12px 16px;font:13px system-ui;color:var(--muted)}.instalar button:hover{color:var(--accent)}
+.instalar svg{width:15px;height:15px}
+.instalar p{font:13px/1.6 system-ui;color:var(--muted);margin:4px 0 0}.instalar p:empty{display:none}
