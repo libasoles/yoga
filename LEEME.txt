@@ -1,0 +1,130 @@
+YOGA · BIBLIOTECA PERSONAL
+
+Abrí «Iniciar lector.command». La portada muestra el índice de los textos
+preparados disponibles. Elegí «Abrir lectura» para leer y escuchar.
+Desde cada texto podés volver al catálogo con «Biblioteca».
+Para cerrar el servidor, abrí «Detener lector.command».
+
+El servidor (server.py) usa sólo la biblioteca estándar de Python 3: no hay
+entorno virtual ni dependencias que instalar para leer y escuchar.
+Escucha en http://127.0.0.1:8775/ y se identifica como «lector-yoga». El lector
+de Folklore usa otro puerto (8765) y otro nombre: pueden estar abiertos a la vez
+y detener o reiniciar uno no afecta al otro. También sirve «./dev» y «./dev stop».
+
+AGREGAR UN LIBRO
+El catálogo se mantiene en catalogo.json: "sections" define las secciones (yoga,
+arte) y cada texto lleva "section"; uno sin "section" va a la primera.
+"favorite": true lo marca con una estrella.
+1. Crear una subcarpeta por libro en textos/, con un HTML por capítulo (y sus
+   imágenes, si las hay, en textos/<libro>/imagenes/). Lo hace un script
+   scripts/crear-<libro>.py a partir de scripts/plantilla/.
+2. Agregar una entrada a texts con id estable, title, author, file (ruta relativa
+   del primer capítulo), description, section y chapters (id, title, file, pages).
+   No lleva campo pdf: los PDF originales no se versionan ni se enlazan.
+3. Cada HTML lleva data-document-id en body con el id del capítulo, lector.js,
+   lector.css y un article#reading con bloques h2/h3/p dentro de
+   .page[data-page] y etiquetas .page-label. La cabecera es compartida:
+   <header data-reader-header></header>, que biblioteca.js completa.
+   Todas las rutas son relativas (../../), porque la app se publica en /yoga/.
+4. Generar sus audios (ver VOZ DE LECTURA).
+El servidor publica los HTML registrados en ese catálogo, las imágenes de cada
+libro y la carpeta audio/.
+
+DATOS GUARDADOS EN EL NAVEGADOR
+La app publicada comparte origen con /folklore/, así que el avance y las
+preferencias de lectura llevan el prefijo «yoga:» en localStorage:
+- yoga:<id del capítulo>-position          avance visual
+- yoga:<id del libro>-ultimo-capitulo      última página leída del libro
+- yoga:<id del libro>-prefs                letra, tamaño e interlineado
+- yoga:lector-audio-position:<capítulo>    último párrafo escuchado
+El prefijo está en scripts/plantilla/ y en lector.js. Sólo dos preferencias
+generales se comparten a propósito con Folklore: lector-theme (claro u oscuro) y
+lector-seguimiento (seguimiento automático de la lectura).
+
+ESCUCHAR
+Tocá ▶ junto a un párrafo para comenzar; la lectura continúa hacia adelante.
+La barra espaciadora reproduce o pausa (salvo al escribir o usar selectores).
+La barra superior permite pausar, detener y cerrar. Un punto acompaña la sílaba
+que se está diciendo; «seguimiento automático» desplaza la página con la voz.
+
+VOZ DE LECTURA · JORGE (MÉXICO)
+Todos los textos tienen audio PREGENERADO con una sola voz: Jorge (México),
+es-MX-JorgeNeural, la voz neural de Microsoft Edge, sintetizada con el paquete
+Python edge-tts (sin API key). No hay selector de voces. El identificador vive
+en una sola constante, vozDeLectura, en scripts/generar-audios.py; el
+manifiesto de cada texto la guarda y lector.js la lee de ahí.
+
+Generar (o completar) los audios, sin instalar nada de forma permanente:
+  uv run --no-project --with edge-tts scripts/generar-audios.py
+  uv run --no-project --with edge-tts scripts/generar-audios.py <id del libro>
+Sólo comprobar que cada unidad tiene su MP3 y su entrada en el manifiesto:
+  uv run --no-project --with edge-tts scripts/generar-audios.py --verificar
+Ver la locución de cada unidad (y la huella del texto visible) sin sintetizar:
+  python3 scripts/generar-audios.py --mostrar
+Prueba a mano:
+  uv run --no-project --with edge-tts edge-tts --voice es-MX-JorgeNeural \
+      --text "Hola" --write-media prueba.mp3
+Necesita Internet sólo al generar. Escuchar es local, sin conexión.
+
+Qué se genera: un MP3 por unidad de texto, en audio/<id>/<huella>.mp3, más
+audio/<id>/manifest.json. Una unidad es un párrafo (con su continuación en la
+página siguiente), un título o una lista numerada completa (1) 2) 3) o a) b) c),
+con un solo botón ▶ y un solo audio). <huella> son los 20 primeros caracteres
+del SHA-256 del texto que se locuta, con espacios simples: si no cambia, el audio
+se reutiliza; si cambia, se regenera sólo ese. Los audios que ya no se usan se
+borran al terminar la generación de ese texto.
+
+Texto visible y texto de locución están separados: lo que se ve en pantalla no
+se toca; lo que se le manda a la voz sale de locucion() en el script.
+Reglas automáticas: números, años, rangos, decimales, porcentajes y ordinales
+en palabras (1921 → mil novecientos veintiuno; 3ª → tercera); números romanos
+(siglo XIX → siglo diecinueve); iniciales (J. L. → jota ele); abreviaturas
+(p., pp., op. cit., vol., Ed., Bs. As., etc.); siglas deletreadas o dichas como
+palabra; direcciones web y de correo (sólo el sitio); incisos entre paréntesis
+o rayas con comas (pausas); se omiten viñetas, «a)», «1.», números de nota y las
+marcas de revisión entre corchetes ([lectura incierta: …]).
+Casos puntuales: scripts/sustituciones.json, indexado por la huella del texto
+visible, se aplica antes de la expansión automática. Si algo suena mal, se
+corrige la locución (ahí o en las reglas), nunca el texto visible.
+
+lector.js sólo reproduce una unidad si la huella de su texto visible coincide con
+la del manifiesto; si se editó un HTML, avisa cuántos pasajes cambiaron y hay
+que volver a ejecutar el generador. Para un hosting estático, subir también la
+carpeta audio completa junto con los HTML, CSS y JavaScript.
+
+Los superíndices (sup), incluidas las llamadas a notas al pie, se omiten de la
+voz y del seguimiento silábico. Permanecen visibles y sus enlaces siguen disponibles.
+
+El texto viene de reconocimiento de un PDF escaneado: puede contener errores.
+Al generar, el texto se envía al servicio de síntesis de Microsoft Edge.
+
+Archivos:
+- HTML de lectura (textos/) y PDF originales (libros originales/, sin versionar).
+- server.py, lector.js, lector.css, biblioteca.js, biblioteca.css, index.html, sw.js.
+- scripts/generar-audios.py, scripts/extraer.py, scripts/sustituciones.json,
+  scripts/crear-*.py (uno por libro) y scripts/plantilla/.
+- audio/<id>/: MP3 y manifest.json de cada texto.
+
+
+CABECERA DE LECTURA
+Buscar (lupa) y Ajustes (engranaje) son íconos de Lucide. El botón de tema está dentro
+de Ajustes, cuyas opciones se apilan verticalmente. Estilos en lector.css (al final).
+
+
+LA DANZA DE ŚIVA · ANANDA K. COOMARASWAMY (sección «Arte y simbolismo»)
+
+«La danza de Śiva. Ensayos sobre arte y cultura india» (trad. Eva Fernández del Campo y Pablo Giménez Dasí,
+Siruela, 1996): prólogo y siete ensayos, uno por HTML en textos/coomaraswamy-danza-siva/. Fuente: el escaneo de
+archive.org (coomaraswamy-la-danza-de-siva.pdf). Su capa de texto no tiene tildes, así que
+se rehízo el OCR con Tesseract en español DENTRO DE DOCKER (python3 scripts/crear-coomaraswamy.py --ocr), con las
+notas reconocidas aparte y ampliadas. Las llamadas de nota se detectan sobre la imagen; en unas pocas páginas su lugar
+es aproximado. La transcripción del sánscrito es parcial. Texto sin cotejar con el impreso. Los números de página
+son los del libro; las láminas no se incluyen.
+El PDF no está en esta carpeta. Para regenerar el libro hay que
+descargarlo de nuevo en libros originales/ (la dirección está en el script) y rehacer el OCR con --ocr.
+Regenerar:  python3 scripts/crear-coomaraswamy.py   y luego los audios:
+  uv run --no-project --with edge-tts scripts/generar-audios.py $(python3 scripts/crear-coomaraswamy.py --ids)
+
+
+CLAVES DEL YOGA · DANILO HERNÁNDEZ
+(la completa el agente del libro)
