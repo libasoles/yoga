@@ -5,13 +5,11 @@
 
 /* --portada es el violeta del fondo de yantra.webp: si cambia la imagen, cambia también.
    --accent es para texto y enlaces (contraste AA); --vivo, sólo para bordes y barras; --boton, para el relleno de los botones. */
-:root{--bg:#fffdfa;--paper:#fff;--ink:#173d3c;--muted:#54706d;--line:#f1dfc9;--soft:#ffedd3;--accent:#ae3708;--vivo:#fb8007;--boton:#ffe2bd;--boton-activo:#ffd199;--sobre-vivo:#122f2e;--portada:#220c4a;--portada-ink:#fff3e0;--marca:#ffd384;--titulos:Eczar,Georgia,'Times New Roman',serif}
+:root{--bg:#fffdfa;--paper:#fff;--ink:#173d3c;--muted:#54706d;--line:#f1dfc9;--soft:#ffedd3;--accent:#ae3708;--vivo:#fb8007;--boton:#ffc479;--boton-activo:#ffb557;--sobre-vivo:#122f2e;--portada:#220c4a;--portada-ink:#fff3e0;--marca:#ffd384;--titulos:Eczar,Georgia,'Times New Roman',serif}
 body.dark{--bg:#102726;--paper:#173433;--ink:#f5ede1;--muted:#a9bfba;--line:#2c4b49;--soft:#224442;--accent:#ffad3d}
 
 /* La silueta de logo.svg, teñida con el color que corresponda a cada fondo. */
 .seal{width:40px;height:40px;border:0;border-radius:0;background:var(--accent);-webkit-mask:url(logo.svg) center/contain no-repeat;mask:url(logo.svg) center/contain no-repeat}.inicio .seal{background:var(--portada-ink)}
-.brand{font:600 17px/1 var(--titulos);letter-spacing:0;color:var(--ink)}
-.brand span:last-child{transform:translateY(.08em)}
 .eyebrow{font-size:13px;font-weight:500;letter-spacing:0;text-transform:none}
 .cover h1,.page h2,.page h3{font-family:var(--titulos);letter-spacing:-.015em}
 .cover h1{font-weight:600}.page h2,.page h3{font-weight:500}
